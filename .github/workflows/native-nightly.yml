@@ -119,6 +119,8 @@ jobs:
         working-directory: nacos
         run: |
           set -euo pipefail
+          # Default -march on Linux AArch64 is armv8.1-a+aes (needs LSE/CRC32); target the baseline instead.
+          printf '\n-march=compatibility\n' >> bootstrap/src/test/resources/aot/native-image.args
           # Spring Boot's DataSource auto-configuration fails in the executable (see the README), so the build excludes it.
           printf 'spring.sql.init.platform=%s\nspring.autoconfigure.exclude=%s\n' "${DATASOURCE}" \
             org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration > "${RUNNER_TEMP}/build.properties"
