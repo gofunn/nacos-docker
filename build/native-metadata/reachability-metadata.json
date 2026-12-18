@@ -7,5 +7,13 @@
       "type": "com.zaxxer.hikari.HikariConfig",
       "allPublicMethods": true
     }
+  ],
+  "resources": [
+    {
+      "condition": {
+        "typeReached": "org.rocksdb.NativeLibraryLoader"
+      },
+      "glob": "librocksdbjni-linux-aarch64.so"
+    }
   ]
 }
